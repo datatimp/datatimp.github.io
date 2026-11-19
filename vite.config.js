@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { imageSize } from 'image-size';
 import { load as yamlLoad } from 'js-yaml';
@@ -61,8 +61,8 @@ function assetDims() {
 // page that had no tags at all. This writes tags into index.html for the home
 // page and emits a real <slug>/index.html per live case study, so each URL
 // returns 200 with its own title, description and image. Share images live
-// in public/og/ (1200x630) at stable URLs: <slug>.jpg for screenshots,
-// home.png for the home page. Replace a file and its URL changes on the next
+// in public/og/ (1200x630) at stable URLs: <slug>.jpg for screenshots
+// or <slug>.png for flat graphics, home.png for the home page. Replace a file and its URL changes on the next
 // build (see versioned() below), so previews pick up the new image.
 const SITE = 'https://timpevey.com';
 const SITE_NAME = 'Tim Pevey';
@@ -92,7 +92,9 @@ function readStudyPages() {
       // metaTitle / metaDescription in the frontmatter win; otherwise fall back.
       title: data.metaTitle || `${data.title} Case Study | ${SITE_NAME}`,
       description: plain(data.metaDescription || data.tagline || data.summary),
-      image: `/og/${data.slug}.jpg`,
+      // <slug>.png (flat graphics) wins over <slug>.jpg (screenshots).
+      image: existsSync(join(import.meta.dirname, 'public/og', `${data.slug}.png`))
+        ? `/og/${data.slug}.png` : `/og/${data.slug}.jpg`,
     });
   }
   return pages;
