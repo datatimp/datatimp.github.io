@@ -529,8 +529,7 @@
 
 /* ─── Snapshot bar ─── */
 .snapshot {
-    display: flex;
-    flex-wrap: wrap;
+    display: flex;               /* one row: a second row strands the last divider */
     justify-content: center;
     gap: var(--space-sm);
     margin: 0 0 var(--stack);
@@ -573,6 +572,38 @@
 
 .snapValue a {
     color: var(--color-primary);
+}
+
+/* One row. 14px is the largest size that fits five full columns; only the Tools
+   list may wrap, so the short values stay on one line. */
+@media (min-width: 1041px) {
+    .snapValue {
+        font-size: 0.875rem;
+        white-space: nowrap;
+    }
+    .snapItem:not(.snapItemWraps) {
+        flex-shrink: 0;
+    }
+    .snapItemWraps .snapValue {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 1040px) {
+    /* Snapshot stacks; the divider flips from right to bottom. */
+    .snapshot {
+        flex-direction: column;
+    }
+    .snapItem {
+        padding-right: 0;
+        padding-bottom: var(--space-sm);
+        border-right: 0;
+        border-bottom: 1px solid black;
+    }
+    .snapItem:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
 }
 
 /* Snapshot + live-URL callout as one metadata group. The URL snugs directly
@@ -1403,21 +1434,6 @@
     .typeSpec {
         padding: var(--space-md);
         gap: var(--space-md);
-    }
-
-    /* Snapshot stacks; the divider flips from right to bottom. */
-    .snapshot {
-        flex-direction: column;
-    }
-    .snapItem {
-        padding-right: 0;
-        padding-bottom: var(--space-sm);
-        border-right: 0;
-        border-bottom: 1px solid black;
-    }
-    .snapItem:last-child {
-        padding-bottom: 0;
-        border-bottom: 0;
     }
 }
 

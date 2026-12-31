@@ -2,7 +2,7 @@
 # ─── Meta (shown in the hero + snapshot bar) ───────────────────────────
 title: "Palettary"
 slug: palettary
-draft: true
+draft: false
 order: 3
 disciplines:
   - Product Design
@@ -22,9 +22,9 @@ liveUrl: "https://www.palettary.com"
 liveLabel: "Visit palettary.com"
 summary: >
   Palettary is a toolset I built for the friction I kept hitting in my own Figma work.
-  It started as one page of color palettes and grew into *four browser tools*, a
-  *Figma component library*, and a *published CLI* — designed, built, and shipped solo,
-  with no accounts and no subscriptions.
+  It started as one page of color palettes and grew into *five browser tools*, a
+  *Figma component library*, and a *published CLI*. I designed, built, and shipped all
+  of it solo, with no accounts and no subscriptions.
 quote: "I did a good job."
 quoteBy: "Tim Pevey, Product Design | UI/UX Design"
 quoteEmoji: "🥳"
@@ -32,11 +32,9 @@ card: ./assets/palettary-screenshot.webp
 hero: ./assets/palettary-hero-img.webp
 tagline: "A designer's toolset, built by the designer who needed it"
 metaTitle: "Palettary Case Study | Tim Pevey, Product Designer"   # browser tab, search results and link previews
-metaDescription: "How fixing my own Figma friction grew into Palettary: four free browser tools, a Figma library, and a published CLI."
+metaDescription: "How fixing my own Figma friction grew into Palettary: five free browser tools, a Figma library, and a published CLI."
 
 # ─── Body blocks ───────────────────────────────────────────────────────
-# Skeleton: copy is first-draft — rewrite freely. Every `# TODO asset` line is
-# a shot still to make; the block around it is already wired correctly.
 blocks:
   # ══════════════ 01 — THE PRODUCT ══════════════
   - type: section
@@ -44,27 +42,25 @@ blocks:
     heading: "The Product"
     problem: >
       Most of what a working designer needs day to day is small, repetitive, and
-      somehow still behind a login. Palettary's rule from the first commit: every
-      tool runs entirely in the browser, needs no account, costs nothing, and does
-      one job completely.
+      somehow still behind a login. I wanted tools that run in the browser, need no
+      account, cost nothing, and do one job completely.
 
   - type: subsection
     number: "01a"
-    heading: "One shell, four tools"
+    heading: "One shell, five tools"
     body: >
-      Palettary meets designers where the work already happens. Four tools live in
-      the browser, the Handoff Toolset lives in Figma, and Rosette runs from the
-      command line. The browser tools share one nav, one stylesheet, and one layout:
-      controls on the left, live preview on the right. Adding a tool means adding a
-      page, not rethinking the product. The constraint is what keeps four unrelated
-      utilities feeling like one thing.
+      Palettary meets designers where the work already happens. Five tools live in the
+      browser, the Handoff Toolset lives in Figma, and Rosette runs from the command
+      line. The browser tools share one nav, one base stylesheet, and one layout of
+      controls beside a live preview. To add a tool, I add a page. That shared shell
+      is what makes five unrelated utilities feel like one product.
 
   - type: gallery
-    heading: "The four web tools"
+    heading: "The five web tools"
     enlarge: true
     body: >
-      Color Primitives, Thumbnail Generator, Halftone SVG, and QR Generator. Same
-      shell, same controls-and-preview rhythm, four different jobs.
+      Color Primitives, Thumbnail Generator, Halftone SVG, Device Mockup, and QR
+      Generator. Same shell, same controls-and-preview rhythm, five different jobs.
     items:
       - media: ./assets/palettary-palettes-tool.webp
         label: "Color Primitives"
@@ -75,6 +71,9 @@ blocks:
       - media: ./assets/palettary-halftone-tool.webp
         label: "Halftone SVG"
         body: "Any image to a scalable vector halftone, live-previewed."
+      - media: ./assets/palettary-mockup-tool.webp
+        label: "Device Mockup"
+        body: "Your screenshot on a 3D device model, ready to download."
       - media: ./assets/palettary-qrcode-tool.webp
         label: "QR Generator"
         body: "Vector QR codes with no redirect, no expiry, no tracking."
@@ -83,8 +82,9 @@ blocks:
     number: "01b"
     heading: "Identity"
     body: >
-      TODO: the wordmark, the logomark, and the animated hero. Worth a line on why
-      the brand is warm and a little retro rather than another neutral dev-tool blue.
+      Palettary is about creativity. I wanted the brand to feel warm
+      and familiar, like a paint store's sample cards. The hero animation carries the same idea: a fan of swatch cards
+      feeds the app, and the app feeds Figma.
 
   - type: image
     heading: "Wordmark"
@@ -105,7 +105,7 @@ blocks:
     media: ./assets/palettary-hero.riv
     riveProps:
       stateMachines: "State Machine"
-    alt: "TODO: what the hero animation shows."
+    alt: "A fan of color swatch cards labeled with hex codes flows into a browser window and phone showing Palettary's palettes. Below them, an arrow leads from the Palettary logomark to the Figma logo."
     background: "#ffffff"     # white mat: the artboard is designed on white
     radius: true
     enlarge: true             # click to play it big, from the start
@@ -120,18 +120,18 @@ blocks:
     number: "02"
     heading: "Color Primitives"
     problem: >
-      Building a full set of color primitives is a slog — a dozen hues, each with a
-      full tonal ramp, all of it named consistently before a single screen gets
-      designed. It is foundational work that nobody enjoys doing twice.
+      Building a full set of color primitives is a slog. There are a dozen hues, each
+      with a full tonal ramp, and all of it has to be named consistently before a
+      single screen gets designed. Nobody enjoys doing it twice.
 
   - type: subsection
     number: "02a"
-    heading: "Primitives, not decisions"
+    heading: "Primitives first"
     body: >
-      A primitive says what a color *is* — `blue-600` is `#2563EB`. A semantic token
-      says what it is *for* — `color-link-default` points at `blue-600`. Palettary
-      ships the first layer so you can spend your time on the second, where the
-      actual design decisions live.
+      A primitive says what a color *is*: `blue-600` is `#2563EB`. A semantic token
+      says what it is *for*: `color-link-default` points at `blue-600`. Palettary
+      ships the first layer so you can spend your time on the second, where the design
+      decisions live.
 
   - type: image
     heading: "Primitive → semantic"
@@ -148,16 +148,16 @@ blocks:
     number: "02b"
     heading: "Designed for the destination"
     body: >
-      The palette files are shaped for Figma's variable importer, not for whatever
-      was easiest to write — hues grouped, steps named on a fixed scale, preview
-      colors declared separately. One file, one import, primitives ready to alias.
-      The same data exports to CSS or plain text for anyone not working in Figma.
+      I shaped the palette files around Figma's variable importer. Hues are grouped,
+      steps are named on a fixed scale, and preview colors are declared separately.
+      One file and one import give you primitives that are ready to alias. The same
+      data exports to CSS or plain text for anyone working outside Figma.
 
   - type: image
     heading: "Imported as Figma variables"
     mediaTitle: true
     media: ./assets/figma-variables.webp
-    alt: "TODO: the Figma Variables panel after importing a Palettary palette."
+    alt: "The Figma Variables panel after importing a Palettary palette, with the color primitives listed by hue and step."
     shadow: true
 
   # ══════════════ 03 — THUMBNAIL GENERATOR ══════════════
@@ -165,41 +165,45 @@ blocks:
     number: "03"
     heading: "Thumbnail Generator"
     problem: >
-      Figma's file browser turns into a wall of identical grey rectangles fast.
-      Thumbnails fix that, but hand-making one per file is exactly the kind of chore
-      that quietly stops happening.
+      Figma's file browser quickly turns into a wall of identical grey rectangles.
+      Thumbnails fix that, but making one by hand for each file is the kind of chore
+      that gets skipped.
 
   - type: subsection
     number: "03a"
     heading: "Status, type, and platform as a system"
     body: >
-      The generator treats status, file type, and platform as a small system, and
-      exports true vector SVG as well as PNG, so the cover stays crisp and stays
-      editable.
+      The generator treats status, file type, and platform as a small system, so a set
+      of covers can be read at a glance. It exports vector SVG as well as PNG, which
+      keeps the cover crisp and editable in Figma.
 
   - type: image
     heading: "Thumbnail variations"
     mediaTitle: true
-    media: ./assets/figthumb-matrix.webp               # TODO asset
-    alt: "TODO: several generated thumbnails showing status and type variations."
+    media: ./assets/figthumb-matrix.webp
+    alt: "Six generated thumbnails in a grid. Each has a gradient header, a file name, a project type, platform icons, and a status badge: Completed, In Progress, Ready For Dev, Review, Paused, or Deprecated."
     enlarge: true
+    box:
+      background: "#f0f3f7"
+      padding: "2rem"
+      radius: "16px"
 
   # ══════════════ 04 — HANDOFF TOOLSET ══════════════
   - type: section
     number: "04"
     heading: "Handoff Toolset"
     problem: >
-      Figma will tell a developer that a gap is 16px. It will not tell them *why*, or
+      Figma will tell a developer that a gap is 16px. It won't tell them *why*, or
       which token that 16 came from.
 
   - type: subsection
     number: "04a"
     heading: "Annotation as components"
     body: >
-      The Handoff Toolset is a published Figma Community library for the annotation
-      layer: resizable measurement bars in both orientations, callouts with a full
-      set of pointer types, and a token chip that names the decision instead of the
-      value.
+      The Handoff Toolset is a published Figma Community library for annotating
+      designs. It has resizable measurement bars in both orientations, callouts with a
+      full set of pointer types, and a token chip that shows the token's name in place
+      of a raw value.
 
   - type: image
     heading: "The components in use"
@@ -234,131 +238,176 @@ blocks:
     number: "05"
     heading: "Halftone SVG"
     problem: >
-      Halftones give digital work a printed texture, but the generators that exist
-      either output raster — which falls apart the moment you scale it — or output
-      vector with a rotation bug that makes the angle control unusable. I wanted
-      clean, scalable, correctly-rotated dots, so I wrote the algorithm.
+      Halftones give digital work a printed texture. The generators I tried either
+      output raster, which falls apart when you scale it, or output vector and left
+      the corners bare when I changed the angle. I wanted clean, scalable dots at any
+      angle, so I wrote the algorithm.
 
   - type: subsection
     number: "05a"
-    heading: "The bug every other tool has"
+    heading: "Full coverage at any angle"
     body: >
-      Rotating a dot grid inside the image bounds leaves the corners bare, so every
-      angle but zero produces a clipped halftone. Palettary loops the grid in
-      *rotated* coordinate space across the full image diagonal, transforms each
-      point back into image space, then clips to bounds with an SVG `clipPath`. Any
-      angle, complete coverage, edge to edge.
+      If you rotate a dot grid that is only as big as the image, the corners come up
+      empty. Palettary builds the grid across the image's full diagonal, rotates each
+      point into place, then clips the result to the image with an SVG `clipPath`. The
+      dots reach every edge at any angle.
+
+  # The clipped side is a demonstration: Palettary's own dots, limited to an
+  # image-sized grid. It is not a capture of another tool.
+  - type: gallery
+    heading: "Same image, same 45° angle"
+    enlarge: true
+    items:
+      - media: ./assets/halftone-rotation-clipped.webp
+        label: "Image-sized grid"
+        body: "A demonstration of the problem. The rotated grid runs out before the corners."
+        alt: "A halftone of a graffiti wall at 45 degrees with all four corners cut off diagonally and left blank."
+      - media: ./assets/halftone-square.webp
+        label: "Palettary"
+        body: "The grid covers the full diagonal, so the dots reach every edge."
+        alt: "The same halftone at 45 degrees with dots covering the whole image, corners included."
+
+  - type: subsection
+    number: "05b"
+    heading: "Two grids, two algorithms"
+    body: >
+      The Square grid blurs the source, samples it smoothly, and scales each dot by
+      *area*, so the ink follows the tone. It suits gradients and photos. The Diamond
+      grid packs its rows closer, offsets every other one, and samples five points per
+      dot. The result is chunkier, with higher contrast, and it suits line work and
+      lettering.
+
+  - type: gallery
+    heading: "Same image, same settings"
+    enlarge: true
+    items:
+      - media: ./assets/halftone-square.webp
+        label: "Square"
+        body: "Smooth tones, even dots."
+        alt: "A graffiti wall as a square-grid halftone with soft, even tones."
+      - media: ./assets/halftone-diamond.webp
+        label: "Diamond"
+        body: "Sharper edges, heavier contrast."
+        alt: "The same wall as a diamond-grid halftone, where the graffiti outlines read clearly in heavy black."
+
+  - type: subsection
+    number: "05c"
+    heading: "Gamma as a design control"
+    body: >
+      Dot weight decides whether a halftone reads or turns to mud. The gamma slider
+      makes the whole image lighter or heavier without touching the source, so you can
+      tune it for screen, riso, or press without a trip through Photoshop.
+
+  - type: gallery
+    heading: "Light, default, and heavy"
+    enlarge: true
+    items:
+      - media: ./assets/halftone-gamma-light.webp
+        label: "Gamma 2.6"
+        body: "Light. Open highlights and smaller dots."
+        alt: "The graffiti wall halftone at gamma 2.6, light and open."
+      - media: ./assets/halftone-square.webp
+        label: "Gamma 1.5"
+        body: "The default."
+        alt: "The graffiti wall halftone at gamma 1.5, the default weight."
+      - media: ./assets/halftone-gamma-heavy.webp
+        label: "Gamma 0.7"
+        body: "Heavy. More ink across the whole image."
+        alt: "The graffiti wall halftone at gamma 0.7, dark and dense."
+
+  - type: subsection
+    number: "05d"
+    heading: "Knowing when to leave the browser"
+    body: >
+      Full CMYK separation needs four plates at four screen angles. That is a print
+      production job, and it was too much to bolt onto a browser tool for designers
+      who want one good halftone. So I made it its own product: **Rosette**, a
+      command-line tool with its own identity, published on PyPI as
+      `rosette-halftone`. The web tool stayed simple.
 
   - type: image
-    heading: "Same image, same angle, two tools"
+    heading: "Four plates, one composite"
     mediaTitle: true
-    media: ./assets/halftone-rotation-comparison.webp   # TODO asset — the money shot
-    alt: "TODO: a competing tool's clipped 45° output beside Palettary's full-bleed output."
+    media: ./assets/rosette-cmyk-plates.webp
+    alt: "A color halftone of a graffiti wall made with Rosette, above its four separate plates in cyan, magenta, yellow, and black."
     enlarge: true
     box:
       background: "#f0f3f7"
       padding: "2rem"
       radius: "16px"
 
-  - type: subsection
-    number: "05b"
-    heading: "Two grids, two algorithms"
-    body: >
-      Square grid blurs the source, samples bilinearly, and scales dot *area* rather
-      than radius — linear density reads as linear ink, which is what you want for
-      tonal gradients and for color. Diamond halves the row spacing and offsets every
-      other row, sampling five points per cell for a chunkier, higher-contrast result
-      that suits black-and-white work.
-
-  - type: image
-    heading: "Square and Diamond"
-    mediaTitle: true
-    media: ./assets/halftone-grid-comparison.webp      # TODO asset
-    alt: "TODO: the same source image rendered on both grids at identical settings."
-    enlarge: true
-
-  - type: subsection
-    number: "05c"
-    heading: "Gamma as a design control"
-    body: >
-      Dot weight is the difference between a halftone that reads and one that turns
-      to mud. The gamma slider opens the highlights or pushes the whole image heavier
-      without touching the source, so an image can be tuned to its output — screen,
-      riso, or press — rather than prepped in Photoshop first.
-
-  - type: image
-    heading: "Light, default, heavy"
-    mediaTitle: true
-    media: ./assets/halftone-gamma-3up.webp            # TODO asset
-    alt: "TODO: one image at three gamma values."
-    enlarge: true
-
-  - type: subsection
-    number: "05d"
-    heading: "Knowing when to leave the browser"
-    body: >
-      Full CMYK separation — four plates, four screen angles, moiré-free — is a print
-      production job, not something to bolt onto a browser tool aimed at designers who
-      want one good halftone. So it became its own product: **Rosette**, a CLI with its
-      own identity, published on PyPI. `pip install rosette-halftone`. The web tool
-      stayed simple because the hard case moved somewhere it belonged.
-
-  - type: image
-    heading: "Four plates, one composite"
-    mediaTitle: true
-    media: ./assets/rosette-cmyk-plates.webp           # TODO asset
-    alt: "TODO: the C, M, Y, and K plates beside the composited preview."
-    enlarge: true
-
-  # ══════════════ 06 — QR GENERATOR ══════════════
+  # ══════════════ 06 — DEVICE MOCKUP ══════════════
   - type: section
     number: "06"
-    heading: "QR Generator"
+    heading: "Device Mockup"
     problem: >
-      Most free QR generators route through their own domain, which means the code
-      dies when the service does. Until then, it tracks every scan.
+      I often use device mockups to showcase a product, but I don't work in 3D modeling
+      applications. I needed a simple way to put my own screens on a 3D device.
 
   - type: subsection
     number: "06a"
+    heading: "3D models in the browser"
+    body: >
+      I built a lightweight, browser-based tool that swaps a product screen onto a 3D
+      device. You load a `glb` file and choose a screenshot. Palettary finds the screen
+      on the model, measures it, and fits the image to its shape. If it guesses wrong,
+      you click the right part in the 3D preview. A top inset keeps the Dynamic Island
+      off your header, and a matte option removes the gloss that can wash out your
+      colors. Download a PNG, or a new GLB for Affinity or any 3D app. Your files never
+      leave the browser.
+
+  # No `side`, so the laptop runs large and centered: the 3D preview needs the pixels.
+  - type: laptop
+    heading: "A live 3D preview"
+    media: ./assets/palettary-mockup-tool.mp4
+    alt: "Screen recording of Device Mockup in a browser. A phone model loads, a screenshot of the Palettary home page replaces its screen, and the phone turns in the 3D preview."
+    box:
+      background: "#f0f3f7"
+      padding: "2rem"
+      radius: "16px"
+
+  # ══════════════ 07 — QR GENERATOR ══════════════
+  - type: section
+    number: "07"
+    heading: "QR Generator"
+    problem: >
+      Most free QR generators route the code through their own domain. They can track
+      the scans, and the code dies when the service does.
+
+  - type: subsection
+    number: "07a"
     heading: "Encoded directly"
     body: >
-      Palettary encodes the destination directly into the code. No redirect, no
-      expiry, no analytics. Custom dot, corner, and background colors, an embedded
-      logo with optional auto-recolor, and a real vector export.
+      Palettary encodes the destination directly into the code, so there is no
+      redirect, expiry, or tracking. You can choose the dot shape, corner shape, and
+      colors, add a logo and recolor it to match, and export a real vector file.
 
   - type: image
     heading: "Styles and logo embedding"
     mediaTitle: true
-    media: ./assets/qr-variants.webp                   # TODO asset
-    alt: "TODO: QR codes in several module styles, one with an embedded logo."
+    media: ./assets/qr-variants.webp
+    alt: "Four QR codes: square dots in black, rounded dots in green, round dots with a recolored Heartful Gardens logo, and rounded dots with the logo in full color."
     enlarge: true
+    box:
+      background: "#f0f3f7"
+      padding: "2rem"
+      radius: "16px"
 
   # ══════════════ IMPACT ══════════════
   - type: impact
     heading: "Impact"
     body: |
-      Palettary runs at its own domain with four tools, nineteen curated palettes, and
-      no accounts, subscriptions, or tracking. It has been published to Product Hunt,
-      its Figma library to Figma Community, and its CMYK engine to PyPI as
-      `rosette-halftone` — three channels, three audiences, one person designing,
-      building, and shipping all of it. It is MIT licensed and open to palette
-      submissions. TODO: swap in real usage numbers if you want them cited.
+      Palettary runs at its own domain with five tools and nineteen curated palettes. I
+      launched it on Product Hunt, published its library to Figma Community, and released
+      its CMYK engine on PyPI as `rosette-halftone`. Palettary is open to
+      palette submissions.
 ---
 
 <!-- Prose here is optional; the template renders the `blocks` above.
 
-     Shot list — what is still to make:
-       01a  DONE — palettary-*-tool.webp (2520 x 1580 at 2x, matched scale)
-       01b  DONE — palettary-wordmark-logo.svg + palettary-hero.riv
-       02a  DONE — primitive-semantic-diagram.svg (hand-built, live text)
-       02b  DONE — figma-variables.webp
-       03a  Thumbnail variations (figthumb-matrix.webp)
-       04a  DONE — handoff-toolset02/03.webp
-       05a  Rotation comparison — competitor clipped vs Palettary full-bleed. Best image in the study.
-       05b  Square vs Diamond at identical settings
-       05c  Gamma 3-up
-       05d  Rosette CMYK plates + composite
-       06a  QR styles + logo embed (qr-variants.webp)
+     Shot list: every image is in place. The halftone, thumbnail, QR, and Rosette
+     images are real output from the tools (source photo: rosette-halftone/images/broken.jpg).
+     To replace one, drop a new file in assets/ with the same name.
 
      Order: sections run from most to least design-centric. Every tool gets its
      own number; "meeting designers where they work" is the thesis in 01a.

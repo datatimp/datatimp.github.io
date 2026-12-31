@@ -1,14 +1,14 @@
 import PropTypes from 'prop-types';
 import styles from './CaseStudy.module.css';
 
-const Item = ({ label, value }) =>
+const Item = ({ label, value, wraps }) =>
     value ? (
-        <div className={styles.snapItem}>
+        <div className={`${styles.snapItem}${wraps ? ` ${styles.snapItemWraps}` : ''}`}>
             <dt className={styles.snapLabel}>{label}</dt>
             <dd className={styles.snapValue}>{value}</dd>
         </div>
     ) : null;
-Item.propTypes = { label: PropTypes.string, value: PropTypes.node };
+Item.propTypes = { label: PropTypes.string, value: PropTypes.node, wraps: PropTypes.bool };
 
 /**
  * At-a-glance bar under the hero: role, timeline, client, tools, platform.
@@ -20,7 +20,7 @@ export const Snapshot = ({ role, timeline, client, tools, platform, liveUrl }) =
             <Item label="Role" value={role} />
             <Item label="Timeline" value={timeline} />
             <Item label="Client" value={client} />
-            <Item label="Tools" value={toolsText} />
+            <Item label="Tools" value={toolsText} wraps />
             <Item label="Platform" value={platform} />
             {liveUrl && (
                 <div className={styles.snapItem}>
