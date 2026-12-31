@@ -1,7 +1,7 @@
 ---
 # ─── Meta (shown in the hero + snapshot bar) ───────────────────────────
 title: "Palettary"
-slug: palettary
+slug: palettary-case-study   # not "palettary": GitHub serves the tool repo at that path
 draft: false
 order: 3
 disciplines:

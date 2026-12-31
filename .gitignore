@@ -23,9 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Storybook
-storybook-static
-
 # Test coverage
 coverage
 
